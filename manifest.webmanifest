@@ -1,0 +1,19 @@
+
+{
+  "name": "LS Trading Bot V1",
+  "short_name": "LS Trading",
+  "description": "Trading analysis and paper trading dashboard",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080d18",
+  "theme_color": "#080d18",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
