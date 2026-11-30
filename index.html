@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<title>LS Trading Bot V1</title>
+
+<style>
+:root {
+  --bg:#090d18;
+  --panel:#111827;
+  --panel2:#182235;
+  --border:#273449;
+  --text:#f4f7ff;
+  --muted:#8996ab;
+  --green:#19d69b;
+  --red:#ff5470;
+  --gold:#e9bd62;
+  --purple:#a58bff;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header {
+  padding:19px 17px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo {font-size:20px;font-weight:800;letter-spacing:1px}
+.logo span {color:var(--gold)}
+.status {
+  font-size:11px;
+  color:var(--green);
+  border:1px solid #176c56;
+  padding:7px 10px;
+  border-radius:20px;
+}
+main {padding:16px;max-width:900px;margin:auto}
+h2 {font-size:17px;margin:23px 0 12px}
+h3 {font-size:13px;margin:0 0 10px}
+p {color:var(--muted);font-size:12px;line-height:1.5}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:12px;
+}
+.hero {
+  background:linear-gradient(135deg,#18243a,#211c3d);
+  padding:21px;
+}
+.hero h1 {font-size:25px;margin:0 0 7px}
+.hero p {margin:0}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:11px;
+}
+.metric {
+  background:var(--panel2);
+  border-radius:11px;
+  padding:13px;
+}
+.metric small {color:var(--muted);font-size:11px}
+.metric strong {display:block;font-size:21px;margin-top:9px}
+.green {color:var(--green)}
+.red {color:var(--red)}
+.gold {color:var(--gold)}
+.purple {color:var(--purple)}
+.market {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+}
+.market:last-child {border:0}
+.market-name {font-weight:bold;font-size:14px}
+.market small {display:block;color:var(--muted);margin-top:5px}
+.price {text-align:right;font-weight:bold}
+select,input {
+  width:100%;
+  padding:12px;
+  border-radius:9px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:var(--text);
+  margin:7px 0 13px;
+}
+label {font-size:12px;color:var(--muted)}
+button {
+  border:0;
+  border-radius:9px;
+  padding:12px 15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.primary {background:var(--purple);color:white;width:100%}
+.buy {background:#087c5d;color:white;flex:1}
+.sell {background:#a72d48;color:white;flex:1}
+.stop {background:#9b3044;color:white;width:100%}
+.buttons {display:flex;gap:10px}
+.strategy {
+  display:flex;
+  justify-content:space-between;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+.strategy:last-child {border:0}
+.tag {
+  font-size:10px;
+  padding:5px 8px;
+  border-radius:15px;
+  background:#252d43;
+  color:var(--purple);
+}
+.warning {
+  background:#30271b;
+  border:1px solid #72552a;
+  color:#f3d59d;
+  padding:12px;
+  border-radius:10px;
+  font-size:11px;
+  line-height:1.6;
+}
+.trade {
+  display:flex;
+  justify-content:space-between;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+  font-size:12px;
+}
+nav {
+  position:sticky;
+  bottom:0;
+  display:flex;
+  justify-content:space-around;
+  background:#111827;
+  border-top:1px solid var(--border);
+  padding:12px 4px;
+}
+nav a {
+  color:var(--muted);
+  font-size:11px;
+  text-decoration:none;
+}
+nav a.active {color:var(--gold)}
+section {scroll-margin-top:15px}
+footer {
+  text-align:center;
+  padding:20px;
+  color:var(--muted);
+  font-size:11px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">LS <span>TRADING BOT</span></div>
+  <div class="status">● PAPER MODE</div>
+</header>
+
+<main>
+
+<section id="home">
+  <div class="card hero">
+    <h1>Institutional Trading Engine</h1>
+    <p>ICT + CRT + Smart Money Concepts</p>
+    <p>Multi-market trading platform | Version 1.0</p>
+  </div>
+
+  <h2>Trading Overview</h2>
+  <div class="grid">
+    <div class="metric">
+      <small>Account Balance</small>
+      <strong id="balance">$10,000</strong>
+    </div>
+    <div class="metric">
+      <small>Today's P/L</small>
+      <strong id="profit">$0.00</strong>
+    </div>
+    <div class="metric">
+      <small>Total Trades</small>
+      <strong id="total">0</strong>
+    </div>
+    <div class="metric">
+      <small>Win Rate</small>
+      <strong id="winrate">--</strong>
+    </div>
+  </div>
+</section>
+
+<section id="markets">
+  <h2>Markets</h2>
+  <div class="card">
+    <div class="market">
+      <div>
+        <div class="market-name">XAU/USD</div>
+        <small>Gold</small>
+      </div>
+      <div class="price gold">Awaiting data</div>
+    </div>
+    <div class="market">
+      <div>
+        <div class="market-name">BTC/USD</div>
+        <small>Bitcoin</small>
+      </div>
+      <div class="price">Awaiting data</div>
+    </div>
+    <div class="market">
+      <div>
+        <div class="market-name">NAS100</div>
+        <small>Nasdaq</small>
+      </div>
+      <div class="price">Awaiting data</div>
+    </div>
+    <p>Live market data connection will be added in the next development stage.</p>
+  </div>
+</section>
+
+<section id="analysis">
+  <h2>Strategy Engine</h2>
+  <div class="card">
+    <div class="strategy">
+      <span>ICT Analysis</span><span class="tag">Enabled</span>
+    </div>
+    <div class="strategy">
+      <span>CRT Analysis</span><span class="tag">Enabled</span>
+    </div>
+    <div class="strategy">
+      <span>SMC Analysis</span><span class="tag">Enabled</span>
+    </div>
+    <div class="strategy">
+      <span>Liquidity Sweeps</span><span class="tag">Enabled</span>
+    </div>
+    <div class="strategy">
+      <span>Order Blocks / FVG</span><span class="tag">Enabled</span>
+    </div>
+    <div class="strategy">
+      <span>Market Structure</span><span class="tag">Enabled</span>
+    </div>
+  </div>
+</section>
+
+<section id="settings">
+  <h2>Robot Configuration</h2>
+  <div class="card">
+    <label>Trading frequency</label>
+    <select id="frequency">
+      <option value="Aggressive" selected>Aggressive</option>
+      <option value="Balanced">Balanced</option>
+      <option value="Conservative">Conservative</option>
+    </select>
+
+    <label>Risk per trade</label>
+    <select id="risk">
+      <option value="0.5">0.5%</option>
+      <option value="1" selected>1%</option>
+      <option value="2">2%</option>
+    </select>
+
+    <label>Entry confirmation</label>
+    <select id="confirmation">
+      <option value="Flexible" selected>Flexible</option>
+      <option value="Medium">Medium</option>
+      <option value="Strict">Strict</option>
+    </select>
+
+    <label>Preferred market</label>
+    <select id="asset">
+      <option>XAU/USD</option>
+      <option>BTC/USD</option>
+      <option>NAS100</option>
+    </select>
+
+    <button class="primary" onclick="saveSettings()">Save Configuration</button>
+    <p id="settingsMessage">Default settings loaded.</p>
+  </div>
+</section>
+
+<section id="execution">
+  <h2>Trading Controls</h2>
+  <div class="card">
+    <div class="strategy">
+      <span>Execution mode</span>
+      <span class="tag">Simulation only</span>
+    </div>
+    <p>Manual paper-trade testing. Real broker execution is not connected.</p>
+
+    <label>Entry price (demo)</label>
+    <input id="entry" type="number" placeholder="Enter a demo entry price">
+
+    <label>Stop Loss (demo)</label>
+    <input id="sl" type="number" placeholder="Enter stop loss">
+
+    <label>Take Profit (demo)</label>
+    <input id="tp" type="number" placeholder="Enter take profit">
+
+    <div class="buttons">
+      <button class="buy" onclick="placeTrade('BUY')">BUY</button>
+      <button class="sell" onclick="placeTrade('SELL')">SELL</button>
+    </div>
+    <p id="tradeMessage">No simulated trades placed.</p>
+  </div>
+
+  <div class="card">
+    <h3>Robot Safety</h3>
+    <div class="strategy">
+      <span>Robot status</span>
+      <strong id="robotStatus" class="red">STOPPED</strong>
+    </div>
+    <button class="primary" onclick="toggleRobot()">Start / Pause Paper Mode</button>
+    <p>Starting paper mode does not connect a broker or place real trades.</p>
+  </div>
+</section>
+
+<section id="history">
+  <h2>Trade History</h2>
+  <div class="card">
+    <div id="historyList">
+      <p>No trades recorded yet.</p>
+    </div>
+  </div>
+</section>
+
+<div class="warning">
+  DEVELOPMENT VERSION: All balances, trade records and controls are local demonstration data. No live market prices, verified trading signals, AI analysis or broker execution are connected yet. Never use this version for real-money trading.
+</div>
+
+</main>
+
+<nav>
+  <a href="#home" class="active">Home</a>
+  <a href="#markets">Markets</a>
+  <a href="#analysis">Analysis</a>
+  <a href="#execution">Trading</a>
+  <a href="#history">History</a>
+</nav>
+
+<footer>
+  LS TRADING BOT V1<br>
+  Built for disciplined algorithmic trading.
+</footer>
+
+<script>
+let balance = 10000;
+let trades = [];
+let running = false;
+
+function saveSettings() {
+  document.getElementById("settingsMessage").textContent =
+    "Settings saved for this session.";
+}
+
+function toggleRobot() {
+  running = !running;
+
+  document.getElementById("robotStatus").textContent =
+    running ? "PAPER MODE ACTIVE" : "STOPPED";
+
+  document.getElementById("robotStatus").className =
+    running ? "green" : "red";
+}
+
+function placeTrade(direction) {
+  if (!running) {
+    document.getElementById("tradeMessage").textContent =
+      "Start paper mode first.";
+    return;
+  }
+
+  const entry = Number(document.getElementById("entry").value);
+  const sl = Number(document.getElementById("sl").value);
+  const tp = Number(document.getElementById("tp").value);
+
+  if (!entry || !sl || !tp) {
+    document.getElementById("tradeMessage").textContent =
+      "Please enter all three prices.";
+    return;
+  }
+
+  if (direction === "BUY" && !(sl < entry && tp > entry)) {
+    document.getElementById("tradeMessage").textContent =
+      "For BUY: SL must be below entry and TP above entry.";
+    return;
+  }
+
+  if (direction === "SELL" && !(sl > entry && tp < entry)) {
+    document.getElementById("tradeMessage").textContent =
+      "For SELL: SL must be above entry and TP below entry.";
+    return;
+  }
+
+  const riskPercent = Number(document.getElementById("risk").value);
+  const riskAmount = balance * riskPercent / 100;
+  const distance = Math.abs(entry - sl);
+  const reward = Math.abs(tp - entry);
+
+  if (distance === 0 || reward === 0) {
+    document.getElementById("tradeMessage").textContent =
+      "Entry, SL and TP must be different.";
+    return;
+  }
+
+  const market = document.getElementById("asset").value;
+  const rr = reward / distance;
+
+  const trade = {
+    direction,
+    market,
+    entry,
+    sl,
+    tp,
+    riskAmount,
+    rr,
+    time: new Date().toLocaleTimeString()
+  };
+
+  trades.unshift(trade);
+
+  document.getElementById("tradeMessage").textContent =
+    direction + " paper trade recorded. Planned risk: $" +
+    riskAmount.toFixed(2) + ". R:R " + rr.toFixed(2);
+
+  updateDashboard();
+}
+
+function updateDashboard() {
+  document.getElementById("balance").textContent =
+    "$" + balance.toFixed(2);
+
+  document.getElementById("total").textContent = trades.length;
+
+  document.getElementById("profit").textContent = "$0.00";
+
+  document.getElementById("winrate").textContent =
+    "Not measured";
+
+  const history = document.getElementById("historyList");
+
+  if (trades.length === 0) {
+    history.innerHTML = "<p>No trades recorded yet.</p>";
+    return;
+  }
+
+  history.innerHTML = trades.map(t => `
+    <div class="trade">
+      <div>
+        <strong class="${t.direction === 'BUY' ? 'green' : 'red'}">
+          ${t.direction}
+        </strong>
+        <br>${t.market}
+        <br>Entry: ${t.entry}
+        <br>SL: ${t.sl} | TP: ${t.tp}
+      </div>
+      <div style="text-align:right">
+        <strong>${t.rr.toFixed(2)} R:R</strong>
+        <br>Risk: $${t.riskAmount.toFixed(2)}
+        <br>${t.time}
+        <br><small>OPEN / DEMO</small>
+      </div>
+    </div>
+  `).join("");
+}
+</script>
+
+</body>
+</html>
